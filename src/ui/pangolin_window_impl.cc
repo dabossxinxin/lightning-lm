@@ -429,7 +429,22 @@ void PangolinWindowImpl::Render() {
         std::this_thread::sleep_for(std::chrono::milliseconds(5));
     }
 
-    // unset the current context from the main thread
+    // Release GL-backed UI resources before destroying the context.
+    // Otherwise their destructors run in the main thread without a current context.
+    plotter_vel_.reset();
+    plotter_vel_baselink_.reset();
+    plotter_bias_acc_.reset();
+    plotter_confidence_.reset();
+    plotter_err_.reset();
+    plotter_err_eval_.reset();
+    traj_scans_.reset();
+    traj_newest_state_.reset();
+    cloud_map_ui_.clear();
+    cloud_dyn_ui_.clear();
+    current_scan_ui_.reset();
+    scans_.clear();
+
+    // unset the current context from the thread
     pangolin::GetBoundWindow()->RemoveCurrent();
     pangolin::DestroyWindow(GetWindowName());
 }

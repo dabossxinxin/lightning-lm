@@ -13,6 +13,7 @@ ckpt/
 *.pt
 __pycache__/
 *.pyc
+results
 
 **cmake-build-debug**
 **cmake-build-release**

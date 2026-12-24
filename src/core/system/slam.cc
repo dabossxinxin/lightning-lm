@@ -261,6 +261,13 @@ void SlamSystem::SaveMap(const std::string& path) {
 
     LOG(INFO) << "slam map saving to " << save_path;
 
+    // Offline mode: mapping has finished, stop the live UI render thread before
+    // the heavy 3DGS optimization stage so it does not contend for CPU/memory.
+    if (!options_.online_mode_ && ui_) {
+        ui_->Quit();
+        ui_.reset();
+    }
+
     if (!std::filesystem::exists(save_path)) {
         std::filesystem::create_directories(save_path);
     } else {
